@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Events{% endblock %} | Evently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'images/css/style.css' %}">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script><script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-inverse site-nav"><div class="container-fluid nav-wrap">
+  <div class="navbar-header"><button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#siteNav"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><a class="navbar-brand" href="{% url 'index' %}"><span class="brand-mark"><i class="fas fa-sparkles"></i>✦</span> evently</a></div>
+  <div class="collapse navbar-collapse" id="siteNav"><ul class="nav navbar-nav"><li><a href="{% url 'index' %}">Home</a></li><li><a href="{% url 'about' %}">About</a></li><li><a href="{% url 'events' %}">Events</a></li><li><a href="{% url 'booking' %}">Booking</a></li><li><a href="{% url 'contact' %}">Contact</a></li></ul>
+  <ul class="nav navbar-nav navbar-right auth-nav">{% if user.is_authenticated %}<li class="welcome-user"><span>Hi, {{ user.username }}</span></li><li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-action" type="submit"><i class="fas fa-sign-out-alt"></i> Log out</button></form></li>{% else %}<li><a href="{% url 'register' %}"><i class="far fa-user"></i> Sign up</a></li><li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Log in</a></li>{% endif %}</ul></div>
+</div></nav>
+{% if messages %}<div class="container message-stack">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button>{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="{% url 'index' %}">✦ evently</a><span>Make room for a little more celebration.</span><span>© {% now "Y" %} Evently</span></div></footer>
+</body></html>

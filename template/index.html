@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Discover Events{% endblock %}
+{% block content %}
+<div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="6000">
+  <ol class="carousel-indicators"><li data-target="#myCarousel" data-slide-to="0" class="active"></li><li data-target="#myCarousel" data-slide-to="1"></li><li data-target="#myCarousel" data-slide-to="2"></li></ol>
+  <div class="carousel-inner"><div class="item active"><img src="{% static 'images/event-banner.svg' %}" alt="Make every event unforgettable"></div><div class="item"><img src="{% static 'images/event-banner-festival.svg' %}" alt="Celebrate together at a festival"></div><div class="item"><img src="{% static 'images/event-banner-wedding.svg' %}" alt="Celebrate life's special moments"></div></div>
+  <a class="left carousel-control" href="#myCarousel" data-slide="prev" aria-label="Previous slide"><span class="glyphicon glyphicon-chevron-left"></span></a><a class="right carousel-control" href="#myCarousel" data-slide="next" aria-label="Next slide"><span class="glyphicon glyphicon-chevron-right"></span></a>
+</div>
+<section class="section"><div class="container"><div class="text-center"><span class="eyebrow">Good times start here</span><h1 class="section-heading">Find your next favorite moment</h1><p class="section-lead">From live music to once-in-a-lifetime celebrations, discover events worth getting excited about.</p></div>
+{% if featured_events %}<div class="event-grid">{% for event in featured_events %}<article class="event-card">{% if event.img %}<img src="{{ event.img.url }}" alt="{{ event.name }}">{% endif %}<div class="event-card-body"><h3>{{ event.name }}</h3><p>{{ event.desc }}</p><div class="event-actions"><a href="{% url 'booking' %}" class="btn btn-primary">Book a spot</a><a href="{% url 'events' %}">Details <span aria-hidden="true">→</span></a></div></div></article>{% endfor %}</div>{% else %}<div class="empty-state"><h3>Something exciting is on the way</h3><p>Our next events are being planned now. Check back soon.</p></div>{% endif %}
+<div class="text-center" style="margin-top:30px"><a href="{% url 'events' %}" class="btn-outline">Explore all events&nbsp; →</a></div></div></section>
+<section class="section section-soft"><div class="container"><div class="cta-band"><h2>Make your next plan the good one.</h2><p>Pick an event, save your spot, and let the countdown begin.</p><a href="{% url 'events' %}" class="btn">Browse upcoming events</a></div></div></section>
+{% endblock %}

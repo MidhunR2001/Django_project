@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+  <defs>
+    <linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#062f4f"/><stop offset=".48" stop-color="#145f78"/><stop offset="1" stop-color="#fc7a3e"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#ffe66d"/><stop offset="1" stop-color="#ff8b42" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#a9fbff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#bg)"/>
+  <circle cx="1270" cy="195" r="215" fill="url(#sun)"/>
+  <path d="M1160 0 940 410h92L1255 0zM1450 0 1190 410h88L1540 0z" fill="url(#beam)"/>
+  <g stroke-width="5"><path d="M820 0v125M900 0v100M980 0v135M1060 0v105M1140 0v145M1220 0v100M1300 0v130M1380 0v105M1460 0v140" stroke="#ffe66d"/><path d="M820 125 900 100 980 135 1060 105 1140 145 1220 100 1300 130 1380 105 1460 140" fill="none" stroke="#ffe66d"/></g>
+  <path d="M0 392q70-42 140 0t140 0 140 0 140 0 140 0 140 0 140 0 140 0 140 0 140 0 140 0 140 0 140 0v108H0z" fill="#092132"/>
+  <g fill="#061824"><circle cx="150" cy="365" r="23"/><path d="M125 390h50l17 110h-84z"/><circle cx="320" cy="345" r="28"/><path d="M290 375h60l20 125h-100z"/><circle cx="520" cy="365" r="23"/><path d="M495 390h50l17 110h-84z"/><circle cx="700" cy="348" r="27"/><path d="M670 378h60l20 122H650z"/><circle cx="900" cy="365" r="23"/><path d="M875 390h50l17 110h-84z"/><circle cx="1080" cy="345" r="28"/><path d="M1050 375h60l20 125h-100z"/><circle cx="1290" cy="365" r="23"/><path d="M1265 390h50l17 110h-84z"/><circle cx="1480" cy="348" r="27"/><path d="M1450 378h60l20 122h-100z"/></g>
+  <g fill="#fff"><path d="m930 210 7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/><path d="m1510 260 6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/><circle cx="1040" cy="275" r="5"/><circle cx="1390" cy="245" r="6"/></g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="92" y="190" fill="#ffffff" font-size="58" font-weight="700">Feel the Energy</text>
+    <text x="92" y="257" fill="#ffffff" font-size="58" font-weight="700">Live the Moment</text>
+    <text x="97" y="305" fill="#ddf4f4" font-size="23">Find concerts, festivals, and experiences near you.</text>
+    <rect x="94" y="338" width="190" height="54" rx="8" fill="#ffe66d"/>
+    <text x="121" y="373" fill="#12354a" font-size="19" font-weight="700">Find Your Event</text>
+  </g>
+</svg>

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="auth-title">Registration</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="input-box">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+
+          {% if field.help_text %}
+            <small class="help-text">{{ field.help_text }}</small>
+          {% endif %}
+
+          {% for error in field.errors %}
+            <small class="error-text">{{ error }}</small>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="auth-button">Register</button>
+    </form>
+
+    <p class="auth-link">
+      Already have an account? <a href="{% url 'login' %}">Log in</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .auth-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+    background: #f4f6fb;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(20, 35, 70, 0.12);
+  }
+
+  .auth-title {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #202b45;
+  }
+
+  .input-box {
+    margin-bottom: 16px;
+  }
+
+  .input-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .input-box input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd2df;
+    border-radius: 7px;
+  }
+
+  .input-box input:focus {
+    outline: none;
+    border-color: #3978d4;
+    box-shadow: 0 0 0 3px rgba(57, 120, 212, 0.15);
+  }
+
+  .help-text {
+    display: block;
+    margin-top: 5px;
+    color: #687386;
+  }
+
+  .error-text {
+    display: block;
+    margin-top: 5px;
+    color: #c62828;
+  }
+
+  .auth-button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #2869c7;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .auth-button:hover {
+    background: #1e54a3;
+  }
+
+  .auth-link {
+    margin: 18px 0 0;
+    text-align: center;
+  }
+</style>
+{% endblock %}
